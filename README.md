@@ -2,7 +2,7 @@
 
 Клиент для Windows x64 с поддержкой VPN и Zapret2. Smart Connect подбирает маршрут для соединений. В расширенном режиме доступны монитор трафика, правила маршрутизации, подписки и диагностика.
 
-**[Скачать для Windows x64](https://kalaron.ru/files/Karopas.zip)** · [Зеркало на GitHub](https://github.com/Kalarono/Karopas/releases/download/v0.1.2/Karopas.zip) · [Все выпуски](https://github.com/Kalarono/Karopas/releases)
+**[Скачать для Windows x64](https://kalaron.ru/files/Karopas.zip)** · [Зеркало на GitHub](https://github.com/Kalarono/Karopas/releases/latest/download/Karopas.zip) · [Все выпуски](https://github.com/Kalarono/Karopas/releases)
 
 ## Установка
 
@@ -12,12 +12,12 @@
 
 ## Проверка загрузки
 
-Сборка `0.1.2` подписана самоподписанным сертификатом. Windows может предупредить о неизвестном издателе. Добавлять сертификат в доверенные корни не нужно.
+Сборка `0.1.3` подписана самоподписанным сертификатом. Windows может предупредить о неизвестном издателе. Добавлять сертификат в доверенные корни не нужно.
 
 | Файл | SHA-256 |
 | --- | --- |
-| `Karopas.zip` | `c6b7f4ccaae80035ad5766532ba2fb79455b3decf9291e5bb700d8a996482e07` |
-| `karopas.exe` | `4003e5028a5446373fce13e310879c4d7585bbbe62d12d5a8025900eae302173` |
+| `Karopas.zip` | `eb001604dd91224b684625a7d73225503f30d5e976390e01fa0055a6b922d174` |
+| `karopas.exe` | `a9f4c32fa75d080233645a404035f7d5f69c1871bed3357ea7e6205d673ab245` |
 
 ## Обновления
 
