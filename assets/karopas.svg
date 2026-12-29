@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="228" viewBox="0 0 800 228" role="img" aria-labelledby="title description" lang="ru">
   <title id="title">Как Karopas подключает приложения</title>
-  <desc id="description">Пример для режима «Обход DPI + VPN». Discord использует обход DPI, Telegram подключается через VPN, а Steam работает напрямую.</desc>
+  <desc id="description">Трафик Discord, Telegram и Steam поступает в Karopas единым потоком. Для каждого подключения программа выбирает обход DPI, VPN или прямое соединение.</desc>
   <defs>
     <radialGradient id="bg">
       <stop stop-color="#292654"/>
@@ -10,19 +10,24 @@
       <stop stop-color="#8378ff"/>
       <stop offset="1" stop-color="#493ed9"/>
     </linearGradient>
-    <path id="discord" pathLength="100" d="M206 48 H257 C321 48 303 103 368 103 H432 C497 103 479 48 543 48 H583"/>
-    <path id="telegram" pathLength="100" d="M206 114 H583"/>
-    <path id="steam" pathLength="100" d="M206 180 H257 C321 180 303 125 368 125 H432 C497 125 479 180 543 180 H583"/>
+    <path id="in-top" pathLength="100" d="M206 48 H224 C260 48 260 114 296 114"/>
+    <path id="in-mid" pathLength="100" d="M206 114 H296"/>
+    <path id="in-bottom" pathLength="100" d="M206 180 H224 C260 180 260 114 296 114"/>
+    <path id="trunk" pathLength="100" d="M296 114 H356"/>
+    <path id="out-top" pathLength="100" d="M448 114 C506 114 506 48 555 48 H583"/>
+    <path id="out-mid" pathLength="100" d="M448 114 H583"/>
+    <path id="out-bottom" pathLength="100" d="M448 114 C506 114 506 180 555 180 H583"/>
     <style>
       text { font: bold 24px Arial, sans-serif }
       .line { stroke: currentColor; stroke-width: 2; opacity: .46 }
-      .light { stroke: currentColor; stroke-width: 5; stroke-dasharray: 1.2 101; stroke-dashoffset: -18 }
+      .light { stroke: currentColor; stroke-width: 6; stroke-dasharray: .3 99.7; stroke-dashoffset: -50 }
       @media (prefers-reduced-motion: no-preference) {
-        .light { animation: travel 4.8s linear 1 }
-        .second { animation-delay: -3.2s }
-        .third { animation-delay: -1.6s }
+        .light { animation: travel 2.4s linear infinite }
+        .middle { animation-delay: -1.6s }
+        .bottom { animation-delay: -.8s }
+        .merged { animation-duration: .8s }
       }
-      @keyframes travel { to { stroke-dashoffset: -120.2 } }
+      @keyframes travel { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -100 } }
     </style>
   </defs>
   <rect width="800" height="228" rx="18" fill="url(#bg)"/>
@@ -32,24 +37,35 @@
     <text x="74" y="188">Steam</text>
   </g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g color="#d9d8ed">
+      <g stroke="currentColor" stroke-width="2.5">
+        <path d="M33 53 V47 A12 12 0 0 1 57 47 V53 M33 46 H36 Q39 46 39 49 V55 Q39 57 36 57 H35 Q33 57 33 55 Z M57 46 H54 Q51 46 51 49 V55 Q51 57 54 57 H55 Q57 57 57 55 Z M55 57 Q55 62 46 62"/>
+        <path d="M30 112 L59 101 52 128 43 118 30 112 Z M43 118 59 101"/>
+        <path d="M37 170 H53 Q59 170 60 185 Q61 195 52 187 L50 185 H40 L38 187 Q29 195 30 185 Q31 170 37 170 Z M36 178 H42 M39 175 V181 M50 180 h.5 M54 176 h.5"/>
+      </g>
+      <g class="line">
+        <use href="#in-top"/><use href="#in-mid"/><use href="#in-bottom"/><use href="#trunk"/>
+      </g>
+      <use href="#in-top" class="light"/>
+      <use href="#in-mid" class="light middle"/>
+      <use href="#in-bottom" class="light bottom"/>
+      <use href="#trunk" class="light merged"/>
+    </g>
     <g color="#b9acff">
-      <path stroke="currentColor" stroke-width="2.5" d="M33 53 V47 A12 12 0 0 1 57 47 V53 M33 46 H36 Q39 46 39 49 V55 Q39 57 36 57 H35 Q33 57 33 55 Z M57 46 H54 Q51 46 51 49 V55 Q51 57 54 57 H55 Q57 57 57 55 Z M55 57 Q55 62 46 62"/>
-      <use href="#discord" class="line"/>
-      <use href="#discord" class="light"/>
+      <use href="#out-top" class="line"/>
+      <use href="#out-top" class="light"/>
       <path d="M577 42 L583 48 577 54" stroke="currentColor" stroke-width="2.5"/>
       <text x="608" y="56" fill="currentColor">Обход DPI</text>
     </g>
     <g color="#78ccff">
-      <path stroke="currentColor" stroke-width="2.5" d="M30 112 L59 101 52 128 43 118 30 112 Z M43 118 59 101"/>
-      <use href="#telegram" class="line"/>
-      <use href="#telegram" class="light second"/>
+      <use href="#out-mid" class="line"/>
+      <use href="#out-mid" class="light middle"/>
       <path d="M577 108 L583 114 577 120" stroke="currentColor" stroke-width="2.5"/>
       <text x="608" y="122" fill="currentColor">VPN</text>
     </g>
     <g color="#73e1bd">
-      <path stroke="currentColor" stroke-width="2.5" d="M37 170 H53 Q59 170 60 185 Q61 195 52 187 L50 185 H40 L38 187 Q29 195 30 185 Q31 170 37 170 Z M36 178 H42 M39 175 V181 M50 180 h.5 M54 176 h.5"/>
-      <use href="#steam" class="line"/>
-      <use href="#steam" class="light third"/>
+      <use href="#out-bottom" class="line"/>
+      <use href="#out-bottom" class="light bottom"/>
       <path d="M577 174 L583 180 577 186" stroke="currentColor" stroke-width="2.5"/>
       <text x="608" y="188" fill="currentColor">Напрямую</text>
     </g>
@@ -61,4 +77,5 @@
       <circle cx="417.5" cy="130" r="5.5"/>
     </g>
   </g>
+  <text x="400" y="183" text-anchor="middle" fill="#f3f3fc" style="font-size:16px">Karopas</text>
 </svg>
